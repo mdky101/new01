@@ -1,0 +1,22 @@
+name: Trigger Coze Workflow
+on:
+  schedule:
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+
+jobs:
+  run-coze:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Coze Run Workflow API
+        run: |
+          curl --location --request POST 'https://api.coze.com/v1/workflow/run' \
+          --header "Authorization: Bearer ${{ secrets.COZE_TOKEN }}" \
+          --header 'Content-Type: application/json' \
+          --data-raw '{
+            "workflow_id": "7662770729031630853",
+            "parameters": {
+              "url1": "실제_뉴스_URL",
+              "url2": "실제_뉴스_URL"
+            }
+          }'
